@@ -155,7 +155,7 @@ def doctor_suggestions():
 def ai_search():
     return render_template("ai_search.html")
 
-OPENROUTER_API_KEY = "YOUR_API_KEY-v1-444f929232a9638fe1c3f73685d2912a982ea7635e5a65ee3cc84a18105c74fc"
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 @app.route("/chat", methods=["GET"])
 def chat():
