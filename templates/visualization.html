@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dataset Visualization</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial;
+    }
+
+    .card {
+      width: 700px;
+      padding: 30px;
+      border-radius: 15px;
+      background: #111;
+      box-shadow: 0 0 20px rgba(0,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2 style="text-align:center;">Lung X-Ray Dataset Distribution</h2>
+  <canvas id="barChart"></canvas>
+</div>
+
+<script>
+const data = {{ data | tojson }};
+
+const labels = data.labels;
+const values = data.values;
+
+new Chart(document.getElementById("barChart"), {
+  type: "bar",
+  data: {
+    labels: labels,
+    datasets: [{
+      label: "Number of Images",
+      data: values,
+      backgroundColor: ["#00e5ff", "#ff9800", "#e91e63"]
+    }]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { color: "white" }
+      },
+      x: {
+        ticks: { color: "white" }
+      }
+    },
+    plugins: {
+      legend: {
+        labels: { color: "white" }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

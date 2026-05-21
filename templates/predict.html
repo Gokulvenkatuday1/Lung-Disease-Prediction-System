@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction - Lung Disease System</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+    }
+
+    /* MAIN SPLIT */
+    .main {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* LEFT IMAGE SECTION */
+    .image-section {
+      flex: 1.2;
+      background-image: url("{{ url_for('static', filename='lung_bj.jpeg') }}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* RIGHT BLACK SECTION */
+    .right-section {
+      flex: 0.8;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* PREDICTION CARD */
+    .predict-card {
+      width: 90%;
+      max-width: 420px;
+      background: white;
+      border-radius: 14px;
+      padding: 30px 25px;
+      box-shadow: 0px 0px 20px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    .predict-card h2 {
+      margin-bottom: 5px;
+      font-size: 24px;
+    }
+
+    .predict-card p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    /* FILE INPUT */
+    input[type="file"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+
+    /* BUTTON */
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4379a6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #5ca2db;
+    }
+
+    /* RESULT BOX */
+    .result-box {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f4f6f9;
+      border-radius: 8px;
+    }
+
+    .result-box h3 {
+      margin: 5px 0;
+      color: #333;
+    }
+
+    /* LINKS */
+    .links {
+      margin-top: 15px;
+    }
+
+    .links a {
+      text-decoration: none;
+      margin: 0 8px;
+      color: #286ea7;
+      font-size: 14px;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+    /* LINK BUTTON STYLING */
+.links {
+  margin-top: 20px;
+}
+
+/* Top row */
+.top-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.action-btn {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  background: #18c926;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.action-btn:hover {
+  background: #9ddeb9;
+  transform: scale(1.03);
+}
+
+/* Bottom row */
+.bottom-links {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-btn {
+  padding: 8px 14px;
+  background: #72a2ca;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  background: #1f5a8a;
+}
+
+.logout-btn {
+  background: #ff4b2b;
+}
+
+.logout-btn:hover {
+  background: #e63b1f;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+<div class="main">
+
+  <!-- LEFT IMAGE -->
+  <div class="image-section"></div>
+
+  <!-- RIGHT BLACK -->
+  <div class="right-section">
+    <div class="predict-card">
+
+      <h2>Welcome {{ session["user"] }}</h2>
+      <p>Upload a chest X-ray image for prediction</p>
+
+      <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Predict Disease</button>
+      </form>
+
+      {% if result %}
+      <div class="result-box">
+        <h3>Result: {{ result }}</h3>
+        <h3>Confidence: {{ conf }}%</h3>
+      </div>
+      {% endif %}
+
+      <div class="links">
+
+  <div class="top-links">
+    <a href="/doctor-suggestions" class="action-btn">🩺 Doctor Suggestions</a>
+    <a href="https://www.google.com/maps/search/pulmonologist+near+me" 
+       target="_blank" class="action-btn">
+       📍 Nearby Lung Hospitals
+    </a>
+  </div>
+
+  <div class="bottom-links">
+    <a href="/" class="nav-btn">⬅ Dashboard</a>
+    <a href="/logout" class="nav-btn logout-btn">➡ Logout</a>
+  </div>
+
+</div>
+
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

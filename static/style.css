@@ -1,0 +1,98 @@
+/* FULL BACKGROUND IMAGE */
+body.split-bg {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+
+    background-image: url("lung_bj.jpeg");
+    background-size: cover;
+    background-position: left center;
+
+    background-repeat: no-repeat;
+}
+
+/* RIGHT BLACK PANEL */
+.right-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 45%;
+    height: 100vh;
+
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GLASS CARD */
+.glass-card {
+    background: rgba(255,255,255,0.92);
+    padding: 50px 60px;
+    border-radius: 18px;
+    width: 80%;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* TITLE */
+.glass-card h1 {
+    color: #111;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+.buttons {
+    margin: 25px 0;
+}
+
+.btn {
+    text-decoration: none;
+    color: white;
+    background: #00b4db;
+    padding: 12px 32px;
+    margin: 8px;
+    border-radius: 30px;
+    font-size: 17px;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #0083b0;
+    transform: scale(1.05);
+}
+
+/* QUOTE */
+.quote-box {
+    margin-top: 20px;
+}
+
+.quote-gif {
+    width: 110px;
+    margin-bottom: 10px;
+}
+
+.quote {
+    font-size: 15px;
+    color: #444;
+    font-style: italic;
+}
+
+/* DEMO BUTTON */
+.demo {
+    margin-top: 20px;
+}
+
+.demo-btn {
+    text-decoration: none;
+    color: white;
+    background: #ff416c;
+    padding: 10px 22px;
+    border-radius: 25px;
+}
+
+.demo-btn:hover {
+    background: #ff4b2b;
+}

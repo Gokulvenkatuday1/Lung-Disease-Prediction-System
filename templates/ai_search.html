@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Lung Disease Chat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+    }
+
+    .main {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* LEFT IMAGE */
+    .image-section {
+      flex: 1.2;
+      background-image: url("{{ url_for('static', filename='lung_bj.jpeg') }}");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* RIGHT CHAT */
+    .chat-section {
+      flex: 0.8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f6f9;
+      background: #000;
+    }
+
+    #chat-container {
+      width: 90%;
+      max-width: 450px;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+    }
+
+    #chat-log {
+      height: 350px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+
+    .message {
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 6px;
+      max-width: 80%;
+    }
+
+    .user-message {
+      background: #d1ecf1;
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .bot-message {
+      background: #f8d7da;
+      margin-right: auto;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #286ea7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1f5a8a;
+    }
+  </style>
+</head>
+<body>
+
+<div class="main">
+
+  <div class="image-section"></div>
+
+  <div class="chat-section">
+    <div id="chat-container">
+      <h2>Ask About Lung Disease Tips</h2>
+      <div id="chat-log"></div>
+      <textarea id="user-input" rows="3" placeholder="Type your message..."></textarea>
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("user-input");
+  const message = input.value.trim();
+  if (!message) return;
+
+  appendMessage("user-message", message);
+  input.value = "";
+
+  try {
+    let res = await fetch(`/chat?message=${encodeURIComponent(message)}`);
+    let data = await res.json();
+    appendMessage("bot-message", data.reply || "No reply.");
+  } catch {
+    appendMessage("bot-message", "AI service unavailable.");
+  }
+}
+
+function appendMessage(cls, text) {
+  const log = document.getElementById("chat-log");
+  const div = document.createElement("div");
+  div.className = "message " + cls;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lung Disease Detection</title>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f2f2f2; }
+        .box { background: white; padding: 20px; margin: 50px auto; width: 400px; border-radius: 10px; }
+        img { width: 250px; margin-top: 10px; }
+        button { padding: 10px 20px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Lung Disease Detection System</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <h3>Prediction: {{ result }}</h3>
+        <h4>Confidence: {{ confidence }}%</h4>
+        <img src="{{ image_path }}">
+
+        <p><b>Medical Suggestion:</b> {{ suggestion }}</p>
+
+        <br>
+        <a href="https://www.google.com/maps/search/lung+hospitals+near+me" target="_blank">
+            <button>Nearby Lung Hospitals</button>
+        </a>
+
+        <a href="https://www.google.com/maps/search/pulmonologist+near+me" target="_blank">
+            <button>Doctor Suggestions</button>
+        </a>
+    {% endif %}
+</div>
+
+</body>
+</html>
